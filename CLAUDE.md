@@ -35,6 +35,7 @@ open build/AfxMac.app
 
 ./Scripts/dump-examples.sh         # examples/ を作り直す
 ./Scripts/make-icon.sh             # Resources/AppIcon.svg から .icns を作り直す
+./Scripts/make-shots.sh            # README に載せる画面写真を撮り直す
 ```
 
 **既定のキー割り当てや設定を変えたら `./Scripts/dump-examples.sh` を走らせる。**
@@ -137,6 +138,9 @@ UI を持たない層はすべて単体テストできる。この分離は崩�
 - **長いファイル名は中央省略**（`TextFit.truncateMiddle`）。拡張子は必ず残す
 - **行き先の一覧は `places.conf` 1 つだけ**（`J` で行き、`;` で足す）。
   `bookmarks.conf` は廃止済みで、起動時に `places.conf` へ引っ越す
+- **README の画面写真は `docs/images/`。** 撮り直しは `Scripts/make-shots.sh`。
+  **個人のフォルダを写さない**（パス帯にパスが出る）。写すのは `/usr/share` と `/usr/bin`、
+  設定も `examples/` を一時フォルダに展開したものを使う
 - **アイコンの原本は `Resources/AppIcon.svg`。** `.icns` は出来上がりを置いてあるので、
   絵を直したときだけ `Scripts/make-icon.sh` を走らせる（`rsvg-convert` が要る）
 - **スクロールバーは自前で描く。** `NSScroller` は `cacheDisplay` に写らず目で確かめられない。
@@ -178,6 +182,10 @@ UI を持たない層はすべて単体テストできる。この分離は崩�
   色を画素で検証するときは絶対値で比べず、**同じ画像の中の既知の色と突き合わせる**
 - **再現実験のときはビルドの成否を必ず見る。** 一時フックがコンパイルエラーのまま
   古いバイナリが動き、「再現しない」と誤判定しかけた
+- **巻き取り領域に `NSTextView` を敷くときは寸法の設定を省かない**（`minSize` `maxSize`
+  `isVerticallyResizable` `autoresizingMask` `textContainer`）。無いと**幅が 0 のまま**で
+  文字が 1 つも流し込まれない。窓を画面に出すと直るので、**スナップショットでだけ空**になり
+  長く気づけなかった（メッセージ窓で踏んだ）
 - **背景を塗らないビューを作らない。** ライトのときは白地に白で気づけず、
   ダークにした途端そこだけ白い帯として残る（`PaneView` のステータス行で踏んだ）
 - **反転ビュー（`isFlipped`）に `NSImage` を描くときは `respectFlipped: true` を付ける。**

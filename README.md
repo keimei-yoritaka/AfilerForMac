@@ -2,6 +2,8 @@
 
 Windows の 2 画面ファイラ [あふw (AFXW)](https://fukushimalab.github.io/AFXW/) を macOS 向けに作り直すプロジェクト。
 
+![AfxMac の画面](docs/images/main-dark.png)
+
 - 設計 → [docs/PLAN.md](docs/PLAN.md)
 - 既定キーマップ仕様 → [docs/keymap.md](docs/keymap.md)
 
@@ -137,6 +139,14 @@ OS が面倒を見てくれる領域を自前で作り直さない、という�
 選んだ状態は次の起動でも保たれます。
 知らない値を書いたときは「システムに合わせる」に倒すので、打ち間違えても起動できます。
 
+同じ画面をライトにするとこうなります。
+
+![ライトの画面](docs/images/main-light.png)
+
+`Z` で出る設定画面はこれです。
+
+![設定画面](docs/images/settings.png)
+
 ### そのほかの操作
 
 | キー | 動作 |
@@ -166,6 +176,8 @@ OS が面倒を見てくれる領域を自前で作り直さない、という�
 
 `Z` の設定画面 →「**配色…**」で色見本をクリックして選びます。押した瞬間に後ろの窓へ反映されます。
 `theme.conf` に直接書いても構いません（`⌘⇧Z` から開けます）。
+
+![配色の画面](docs/images/theme.png)
 
 ```ini
 [light]
@@ -391,6 +403,8 @@ APFS のクローン（コピーしても実体を共有する）・透過圧縮
 |---|---|
 | `J` | Favorites の一覧を出して選ぶ |
 | `;` | **いまの場所を Favorites に足す／外す**（窓は出ません） |
+
+![Favorites](docs/images/favorites.png)
 
 **一覧は 1 つだけ**です。`J` で行き、`;` で足す、という関係になっています。
 手で並べ替えたいときは `⌘⇧Z` →「places.conf」を開いてください。

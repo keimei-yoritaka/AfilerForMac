@@ -147,6 +147,18 @@ final class MainWindowController: NSWindowController, AfxListViewDelegate,
         messageView.drawsBackground = true
         messageView.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
         messageView.textContainerInset = NSSize(width: 4, height: 4)
+        // 巻き取り領域に敷くテキスト窓の作法どおりの設定。
+        // **これが無いと幅が 0 のままで、文字が 1 つも流し込まれない**
+        // （画面に出す前に撮るスナップショットでメッセージ窓だけ空だった）
+        messageView.minSize = NSSize(width: 0, height: 0)
+        messageView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude,
+                                     height: CGFloat.greatestFiniteMagnitude)
+        messageView.isVerticallyResizable = true
+        messageView.isHorizontallyResizable = false
+        messageView.autoresizingMask = [.width]
+        messageView.textContainer?.widthTracksTextView = true
+        messageView.textContainer?.containerSize = NSSize(
+            width: 0, height: CGFloat.greatestFiniteMagnitude)
         messageScroll.documentView = messageView
         messageScroll.hasVerticalScroller = true
         messageScroll.borderType = .noBorder

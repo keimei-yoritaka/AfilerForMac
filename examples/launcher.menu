@@ -1,0 +1,9 @@
+afx ランチャ
+;右端の 0 1 2 … のキーで選べます。→ で command.menu に切り替わります。
+"Finder でこの場所を開く"        open "$P"
+"Terminal でこの場所を開く"      open -a Terminal "$P"
+"エディタで開く"                 open -e "$P/$F"
+"========"                     &NOP
+"設定ファイルの場所を開く"        open "$~"
+"ランチャを編集"                 open -e "$~/launcher.menu"
+;R="command.menu"

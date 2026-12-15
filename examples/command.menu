@@ -1,0 +1,9 @@
+afx コマンド
+;マークしたファイルに対する操作。← で launcher.menu に戻ります。
+"Finder で場所を表示"            open -R "$P/$F"
+"パスを表示"                     echo $MF
+"サイズを合計"                   du -ch $MF | tail -1
+"zip にまとめる"                 &EACHNW -O ditto -c -k --sequesterRsrc "$P/$F" "$O/$F.zip"
+"========"                     &NOP
+"このメニューを編集"              open -e "$~/command.menu"
+;L="launcher.menu"

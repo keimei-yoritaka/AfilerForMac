@@ -1,0 +1,10 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj
+DerivedData/
+.DS_Store
+
+# 見た目の参考にした Marta のスクリーンショット。
+# 他社アプリの画面なので、このリポジトリには入れない（手元にだけ置く）
+Reference/
